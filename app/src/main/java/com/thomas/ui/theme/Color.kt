@@ -2,10 +2,14 @@ package com.thomas.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Yellow = Color(0xFFFBE64D)
+val OnYellow = Color(0xFF1D1B00)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Olive = Color(0xFF655F3F)
+val OnOlive = Color(0xFFFFFFFF)
+
+val Green = Color(0xFF426652)
+val OnGreen = Color(0xFFFFFFFF)
+
+val Cream = Color(0xFFFFF9EC)
+val OnCream = Color(0xFF1E1C13)
