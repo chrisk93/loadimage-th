@@ -41,7 +41,7 @@ fun AppNavHost(
     ) {
         composable<Home> {
             HomeScreen(
-                onTakePhoto = {},
+                onPhotoTaken = { path -> navController.navigate(PhotoForm(path)) },
                 onPhotoList = { navController.navigate(PhotoList) },
                 onReadRest = { navController.navigate(Weather) }
             )
