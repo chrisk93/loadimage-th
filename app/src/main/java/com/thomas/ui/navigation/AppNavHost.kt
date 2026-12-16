@@ -1,10 +1,6 @@
 package com.thomas.ui.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -13,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.thomas.ui.home.HomeScreen
 import com.thomas.ui.photo.NewPhotoScreen
+import com.thomas.ui.photo.PhotoDetailScreen
 import com.thomas.ui.photos.PhotoListScreen
 import com.thomas.ui.weather.WeatherScreen
 import kotlinx.serialization.Serializable
@@ -59,14 +56,10 @@ fun AppNavHost(
         composable<PhotoList> {
             PhotoListScreen(onPhotoClick = { id -> navController.navigate(PhotoDetail(id)) })
         }
-        composable<PhotoDetail> { PlaceholderScreen("PhotoDetail") }
+        composable<PhotoDetail> { backStackEntry ->
+            val route = backStackEntry.toRoute<PhotoDetail>()
+            PhotoDetailScreen(photoId = route.photoId)
+        }
         composable<Weather> { WeatherScreen() }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(name: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(name)
     }
 }

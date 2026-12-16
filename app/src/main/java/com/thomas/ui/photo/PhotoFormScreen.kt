@@ -52,6 +52,28 @@ fun NewPhotoScreen(
 }
 
 @Composable
+fun PhotoDetailScreen(
+    photoId: Long,
+    modifier: Modifier = Modifier,
+    viewModel: PhotoDetailViewModel = viewModel(factory = PhotoDetailViewModel.factory(photoId))
+) {
+    val photo by viewModel.photo.collectAsState()
+
+    photo?.let {
+        PhotoFormScreen(
+            imagePath = it.imagePath,
+            name = it.name,
+            description = it.description,
+            readOnly = true,
+            onNameChange = {},
+            onDescriptionChange = {},
+            onAccept = {},
+            modifier = modifier
+        )
+    }
+}
+
+@Composable
 fun PhotoFormScreen(
     imagePath: String,
     name: String,
