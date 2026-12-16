@@ -13,6 +13,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.thomas.ui.home.HomeScreen
 import com.thomas.ui.photo.NewPhotoScreen
+import com.thomas.ui.photos.PhotoListScreen
 import com.thomas.ui.weather.WeatherScreen
 import kotlinx.serialization.Serializable
 
@@ -55,7 +56,9 @@ fun AppNavHost(
                 onSaved = { navController.popBackStack() }
             )
         }
-        composable<PhotoList> { PlaceholderScreen("PhotoList") }
+        composable<PhotoList> {
+            PhotoListScreen(onPhotoClick = { id -> navController.navigate(PhotoDetail(id)) })
+        }
         composable<PhotoDetail> { PlaceholderScreen("PhotoDetail") }
         composable<Weather> { WeatherScreen() }
     }
