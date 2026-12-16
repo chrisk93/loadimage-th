@@ -121,13 +121,13 @@ docs
 
 Se usa **una sola Activity** (`MainActivity`) y **Navigation Compose** con rutas type-safe (`@Serializable`). Cada "Activity" de los requerimientos es una pantalla del `NavHost`:
 
-| Ruta                           | Pantalla                       | RF    |
-|--------------------------------|--------------------------------|-------|
-| `Home`                         | HomeScreen                     | RF-01 |
-| `PhotoForm(imagePath: String)` | PhotoFormScreen (edición)      | RF-03 |
-| `PhotoList`                    | PhotoListScreen                | RF-04 |
-| `PhotoDetail(photoId: Long)`   | PhotoFormScreen (solo lectura) | RF-04 |
-| `Weather`                      | WeatherScreen                  | RF-05 |
+| Ruta                           | Pantalla                       |
+|--------------------------------|--------------------------------|
+| `Home`                         | HomeScreen                     |
+| `PhotoForm(imagePath: String)` | PhotoFormScreen (edición)      |
+| `PhotoList`                    | PhotoListScreen                |
+| `PhotoDetail(photoId: Long)`   | PhotoFormScreen (solo lectura) |
+| `Weather`                      | WeatherScreen                  |
 
 ```
 Home ──[Tomar foto]──► Cámara del sistema ──aceptar──► PhotoForm ──[Aceptar]──► Home
