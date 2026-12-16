@@ -6,4 +6,8 @@
     <string name="current_temperature">Temperatura actual: %1$s °C</string>
     <string name="weather_error">No se pudo obtener la temperatura</string>
     <string name="retry">Reintentar</string>
+    <string name="photo_content_description">Foto capturada</string>
+    <string name="name_label">Nombre</string>
+    <string name="description_label">Descripción</string>
+    <string name="accept">Aceptar</string>
 </resources>
