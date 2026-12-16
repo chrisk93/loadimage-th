@@ -11,6 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.thomas.ui.home.HomeScreen
+import com.thomas.ui.weather.WeatherScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -48,7 +49,7 @@ fun AppNavHost(
         composable<PhotoForm> { PlaceholderScreen("PhotoForm") }
         composable<PhotoList> { PlaceholderScreen("PhotoList") }
         composable<PhotoDetail> { PlaceholderScreen("PhotoDetail") }
-        composable<Weather> { PlaceholderScreen("Weather") }
+        composable<Weather> { WeatherScreen() }
     }
 }
 

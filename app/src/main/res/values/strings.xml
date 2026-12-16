@@ -3,4 +3,7 @@
     <string name="take_photo">Tomar foto</string>
     <string name="photo_list">Listado de fotos</string>
     <string name="read_rest">Leer REST</string>
+    <string name="current_temperature">Temperatura actual: %1$s °C</string>
+    <string name="weather_error">No se pudo obtener la temperatura</string>
+    <string name="retry">Reintentar</string>
 </resources>
