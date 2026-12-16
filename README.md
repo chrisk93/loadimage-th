@@ -20,9 +20,6 @@ Aplicación Android nativa, escrita en **Kotlin** con **Jetpack Compose**, que p
 7. [Dependencias](#dependencias)
 8. [Requisitos y ejecución](#requisitos-y-ejecución)
 9. [Pruebas](#pruebas)
-10. [Decisiones técnicas](#decisiones-técnicas)
-11. [Fuera de alcance](#fuera-de-alcance)
-12. [Documentación adicional](#documentación-adicional)
 
 ---
 
