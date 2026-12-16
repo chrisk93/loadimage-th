@@ -12,15 +12,44 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.thomas.R
 import com.thomas.ui.theme.Capture_photoTheme
 import java.io.File
+
+@Composable
+fun NewPhotoScreen(
+    imagePath: String,
+    onSaved: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: PhotoFormViewModel = viewModel(factory = PhotoFormViewModel.factory(imagePath))
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(uiState.isSaved) {
+        if (uiState.isSaved) onSaved()
+    }
+
+    PhotoFormScreen(
+        imagePath = viewModel.imagePath,
+        name = uiState.name,
+        description = uiState.description,
+        readOnly = false,
+        onNameChange = viewModel::onNameChange,
+        onDescriptionChange = viewModel::onDescriptionChange,
+        onAccept = viewModel::save,
+        modifier = modifier
+    )
+}
 
 @Composable
 fun PhotoFormScreen(

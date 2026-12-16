@@ -10,7 +10,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.thomas.ui.home.HomeScreen
+import com.thomas.ui.photo.NewPhotoScreen
 import com.thomas.ui.weather.WeatherScreen
 import kotlinx.serialization.Serializable
 
@@ -46,7 +48,13 @@ fun AppNavHost(
                 onReadRest = { navController.navigate(Weather) }
             )
         }
-        composable<PhotoForm> { PlaceholderScreen("PhotoForm") }
+        composable<PhotoForm> { backStackEntry ->
+            val route = backStackEntry.toRoute<PhotoForm>()
+            NewPhotoScreen(
+                imagePath = route.imagePath,
+                onSaved = { navController.popBackStack() }
+            )
+        }
         composable<PhotoList> { PlaceholderScreen("PhotoList") }
         composable<PhotoDetail> { PlaceholderScreen("PhotoDetail") }
         composable<Weather> { WeatherScreen() }
